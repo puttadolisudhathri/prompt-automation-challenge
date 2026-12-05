@@ -7,8 +7,10 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
+from utils.error_handler import handle_api_error
 
-# Load API key securely
+
+# Load the API key from the main project folder.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(PROJECT_ROOT / ".env")
 
@@ -26,6 +28,7 @@ def create_comparison_chain():
     llm = ChatGoogleGenerativeAI(
         model="gemini-3.5-flash-lite",
         google_api_key=API_KEY,
+        temperature=0.3,
         max_retries=1,
         timeout=60
     )
@@ -94,6 +97,7 @@ def create_comparison_chain():
         )
     ])
 
+    # Connect prompt, Gemini model and text output parser.
     return prompt | llm | StrOutputParser()
 
 
@@ -108,18 +112,17 @@ def generate_comparison():
 
         result = chain.invoke({})
 
+        if not result or not result.strip():
+            raise ValueError("Gemini returned an empty response.")
+
         print("=" * 65)
         print("       AI VS QUANTUM COMPUTING REPORT")
         print("=" * 65)
         print(result)
         print("=" * 65)
 
-    except ValueError as error:
-        print(f"Configuration Error: {error}")
-
     except Exception as error:
-        print(f"An error occurred: {error}")
-        print("Please check your internet connection and Gemini API.")
+        handle_api_error(error, "Quantum Comparison")
 
 
 def main():

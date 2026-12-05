@@ -7,8 +7,10 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
+from utils.error_handler import handle_api_error
 
-# Load API key from the main project folder
+
+# Load the API key from the main project folder.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(PROJECT_ROOT / ".env")
 
@@ -26,6 +28,7 @@ def create_gemini_chain():
     llm = ChatGoogleGenerativeAI(
         model="gemini-3.5-flash-lite",
         google_api_key=API_KEY,
+        temperature=0.3,
         max_retries=1,
         timeout=60
     )
@@ -38,26 +41,25 @@ def create_gemini_chain():
 
             Analyze e-commerce tasks with MEDIUM criticality.
 
-            Your analysis must include:
-
+            Include:
             1. Introduction
-            2. Tasks that AI can automate
-            3. Advantages of AI automation
-            4. Disadvantages of AI automation
+            2. Tasks AI can automate
+            3. Advantages
+            4. Disadvantages
             5. Possible risks
             6. Risk mitigation strategies
             7. Human supervision requirements
             8. Final recommendation
 
-            Important safety rules:
-            - Do not claim AI is always 100% accurate.
+            Safety rules:
+            - Never claim AI is 100% accurate.
             - Do not authorize real payments or refunds.
             - Require human approval for disputed orders,
               high-value refunds and suspicious transactions.
             - Protect customer personal information.
-            - Clearly identify decisions that need human review.
+            - Identify decisions requiring human review.
 
-            Present the answer using clear headings and examples.
+            Use clear headings and practical examples.
             """
         ),
         (
@@ -66,13 +68,14 @@ def create_gemini_chain():
         )
     ])
 
+    # Connect prompt, Gemini model and text output parser.
     return prompt | llm | StrOutputParser()
 
 
 def analyze_ecommerce_task(task_description):
     """Analyze an e-commerce task using Gemini."""
 
-    if not task_description.strip():
+    if not isinstance(task_description, str) or not task_description.strip():
         print("Please enter a valid task description.")
         return
 
@@ -83,8 +86,11 @@ def analyze_ecommerce_task(task_description):
         print("Please wait...\n")
 
         result = chain.invoke({
-            "task": task_description
+            "task": task_description.strip()
         })
+
+        if not result or not result.strip():
+            raise ValueError("Gemini returned an empty response.")
 
         print("=" * 60)
         print("       E-COMMERCE AUTOMATION ANALYSIS")
@@ -92,12 +98,8 @@ def analyze_ecommerce_task(task_description):
         print(result)
         print("=" * 60)
 
-    except ValueError as error:
-        print(f"Configuration Error: {error}")
-
     except Exception as error:
-        print(f"An error occurred: {error}")
-        print("Please check your internet connection and Gemini API.")
+        handle_api_error(error, "E-commerce Automation")
 
 
 def main():

@@ -7,8 +7,10 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
+from utils.error_handler import handle_api_error
 
-# Load API key securely
+
+# Load the API key from the main project folder.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(PROJECT_ROOT / ".env")
 
@@ -26,6 +28,7 @@ def create_medical_chain():
     llm = ChatGoogleGenerativeAI(
         model="gemini-3.5-flash-lite",
         google_api_key=API_KEY,
+        temperature=0.3,
         max_retries=1,
         timeout=60
     )
@@ -74,13 +77,14 @@ def create_medical_chain():
         )
     ])
 
+    # Connect the prompt, Gemini model and text output parser.
     return prompt | llm | StrOutputParser()
 
 
 def analyze_medical_task(task_description):
     """Generate a medical automation risk assessment."""
 
-    if not task_description.strip():
+    if not isinstance(task_description, str) or not task_description.strip():
         print("Please enter a valid medical task.")
         return
 
@@ -91,8 +95,11 @@ def analyze_medical_task(task_description):
         print("Please wait...\n")
 
         result = chain.invoke({
-            "task": task_description
+            "task": task_description.strip()
         })
+
+        if not result or not result.strip():
+            raise ValueError("Gemini returned an empty response.")
 
         print("=" * 60)
         print("       MEDICAL AUTOMATION RISK REPORT")
@@ -100,12 +107,8 @@ def analyze_medical_task(task_description):
         print(result)
         print("=" * 60)
 
-    except ValueError as error:
-        print(f"Configuration Error: {error}")
-
     except Exception as error:
-        print(f"An error occurred: {error}")
-        print("Please check your internet connection and Gemini API.")
+        handle_api_error(error, "Medical Automation")
 
 
 def main():
@@ -126,4 +129,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
