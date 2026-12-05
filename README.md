@@ -1,71 +1,35 @@
-
 # AI-Based Prompt Automation and Risk Assessment Using Gemini LLM
 
 ## 1. Project Overview
 
-This project focuses on AI-based prompt automation and risk assessment using Google's Gemini Large Language Model (LLM) integrated with LangChain.
+This project demonstrates AI-powered task automation and risk assessment using Google's Gemini Large Language Model (LLM) integrated with LangChain.
 
-The application analyzes different automation scenarios based on their criticality levels and generates structured reports covering advantages, disadvantages, potential risks, risk mitigation strategies, and human supervision requirements.
+The application analyzes tasks from different domains, generates detailed reports, and identifies potential risks, benefits, limitations, and safety measures.
+
+It contains three independent modules:
+
+1. E-commerce Automation
+2. Medical Automation
+3. AI vs Quantum Computing Comparison
 
 ## 2. Project Objectives
 
-- Explore AI automation in different domains.
-- Analyze risks associated with AI-based automation.
-- Evaluate AI applications in low, medium, and high-criticality tasks.
-- Compare Artificial Intelligence and Quantum Computing.
-- Identify the importance of human supervision in critical decisions.
+- Explore AI-powered automation using Gemini LLM.
+- Generate structured reports from user-provided tasks.
+- Identify risks and limitations of automation.
+- Improve reliability through input validation and error handling.
+- Demonstrate responsible and safe use of AI.
 
-## 3. Project Modules
-
-### Task 1: E-commerce Automation
-
-**Criticality Level: Medium**
-
-Analyzes e-commerce activities such as:
-- Order tracking
-- Return request processing
-- Inventory management
-- Customer support
-
-The system evaluates automation benefits, limitations, risks, and mitigation strategies.
-
-### Task 2: Medical Automation
-
-**Criticality Level: High**
-
-Analyzes medical activities such as:
-- Medical report summarization
-- Appointment scheduling
-- Patient record management
-- Diagnosis support
-
-The system highlights patient safety, privacy, medical risks, and mandatory doctor supervision.
-
-AI is used as an assistance tool and does not independently diagnose patients, prescribe medicines, or make treatment decisions.
-
-### Task 3: AI vs Quantum Computing Comparison
-
-**Criticality Levels: Low, Medium, and High**
-
-Compares Artificial Intelligence and Quantum Computing using five major parameters:
-
-1. Working Principle
-2. Speed and Performance
-3. Accuracy and Reliability
-4. Applications
-5. Risks and Limitations
-
-The comparison discusses current quantum computing limitations and its future possibilities.
-
-## 4. Technologies Used
+## 3. Technologies Used
 
 - Python
 - Google Gemini LLM
 - LangChain
 - LangChain Google GenAI
 - Python Dotenv
+- Pydantic
 
-## 5. Project Folder Structure
+## 4. Project Structure
 
 ```text
 prompt-automation-challenge/
@@ -79,116 +43,133 @@ prompt-automation-challenge/
 ├── task3_quantum_comparison/
 │   └── quantum_comparison.py
 │
+├── utils/
+│   ├── __init__.py
+│   └── error_handler.py
+│
 ├── main.py
 ├── requirements.txt
 ├── README.md
 ├── .env
-├── .gitignore
-└── venv/
+└── .gitignore
 ```
 
-## 6. Installation and Setup
+## 5. Project Modules
 
-### Step 1: Clone the Repository
+### Module 1: E-commerce Automation
+
+Analyzes e-commerce tasks such as:
+
+- Order tracking
+- Return request processing
+- Customer support automation
+- Product-related queries
+
+The module evaluates automation benefits, risks, limitations, and human supervision requirements.
+
+### Module 2: Medical Automation
+
+Analyzes medical automation tasks such as:
+
+- Medical report summarization
+- Appointment scheduling
+- Patient record management
+- Diagnosis support workflows
+
+**Safety considerations:**
+- AI must not independently diagnose patients.
+- AI must not prescribe or change medications.
+- Doctors must verify AI-generated information.
+- Patient privacy and data security must be protected.
+
+### Module 3: AI vs Quantum Computing Comparison
+
+Compares Artificial Intelligence and Quantum Computing across:
+
+- Working principles
+- Speed and performance
+- Accuracy and reliability
+- Real-world applications
+- Risks and limitations
+
+The comparison considers low, medium, and high criticality levels and explains current quantum computing limitations.
+
+## 6. Key Features
+
+- Gemini LLM integration.
+- LangChain prompt templates and processing chains.
+- Structured AI-generated reports.
+- User input validation.
+- Exception handling.
+- Detailed error logging.
+- Environment-based API key management.
+- Modular project architecture.
+
+## 7. Error Handling and Security
+
+The project uses a shared error-handling module:
+
+`utils/error_handler.py`
+
+It provides:
+- Specific messages for common API errors.
+- Logging of technical error details.
+- Better debugging support.
+- Centralized error management.
+
+The Gemini API key is stored in a `.env` file and accessed using Python Dotenv.
+
+Sensitive configuration files and generated logs are excluded from version control using `.gitignore`.
+
+## 8. Installation and Setup
+
+### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/puttadolisudhathri/prompt-automation-challenge.git
 ```
 
-### Step 2: Open the Project Directory
+### Step 2: Navigate to the project directory
 
 ```bash
 cd prompt-automation-challenge
 ```
 
-### Step 3: Create a Virtual Environment
+### Step 3: Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### Step 4: Activate the Virtual Environment
+### Step 4: Activate the virtual environment
 
-For Windows PowerShell:
+Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### Step 5: Install Required Libraries
+### Step 5: Install dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-### Step 6: Configure Gemini API Key
+### Step 6: Configure the Gemini API key
 
-Create a `.env` file in the project root directory.
+Create a `.env` file in the project root:
 
-Add your Gemini API key:
-
-```text
+```env
 GOOGLE_API_KEY=your_gemini_api_key
 ```
 
-Replace the placeholder with your own API key.
+Replace the placeholder with your own Gemini API key. Never upload this file to GitHub.
 
-**Important:** Never share or upload your actual API key to GitHub.
+## 9. How to Run the Project
 
-### Step 7: Run the Application
+Run the main application:
 
 ```bash
 python main.py
 ```
 
-## 7. Application Menu
-
-After running the application, the following menu is displayed:
-
-```text
-AI PROMPT AUTOMATION PROJECT
-
-1. E-commerce Automation
-   Criticality: MEDIUM
-
-2. Medical Automation
-   Criticality: HIGH
-
-3. AI vs Quantum Computing Comparison
-   Criticality: LOW / MEDIUM / HIGH
-
-4. Exit
-```
-
-Select an option to generate the corresponding AI-powered analysis report.
-
-## 8. Safety and Risk Management
-
-- API keys are stored securely using environment variables.
-- Medical reports require verification by qualified healthcare professionals.
-- Sensitive patient information should not be entered into prompts.
-- High-risk financial transactions require human approval.
-- AI-generated outputs should be reviewed before important decisions.
-- Quantum computing limitations are considered when evaluating its applications.
-
-## 9. Expected Outcomes
-
-- AI-powered e-commerce automation risk analysis.
-- Medical automation safety and risk assessment.
-- AI and Quantum Computing comparison reports.
-- Identification of automation opportunities and limitations.
-- Recommendations for responsible AI implementation.
-
-## 10. Conclusion
-
-This project demonstrates the use of Google's Gemini LLM and LangChain for prompt-based automation analysis.
-
-It explores how AI can support different industries while considering criticality, reliability, security, risk mitigation, and human supervision.
-
-The project promotes responsible and safe adoption of AI automation.
-
----
-
-**Project Title:** AI-Based Prompt Automation and Risk Assessment Using Gemini LLM
-
-**Technologies:** Python | Gemini LLM | LangChain
